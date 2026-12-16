@@ -25,6 +25,7 @@ public class LotexCore implements ClientModInitializer {
 
     public static KeyBinding menuKey;
     public static KeyBinding zoomKey;
+    private static boolean rsDown, titled;
 
     @Override
     public void onInitializeClient() {
@@ -37,12 +38,18 @@ public class LotexCore implements ClientModInitializer {
             while (menuKey.wasPressed()) {
                 if (mc.currentScreen == null) mc.setScreen(new ClickGui());
             }
+            // запасной путь: напрямую читаем Right Shift, даже если привязку клавиш сбило другое
+            boolean rs = GLFW.glfwGetKey(mc.getWindow().getHandle(), GLFW.GLFW_KEY_RIGHT_SHIFT) == GLFW.GLFW_PRESS;
+            if (rs && !rsDown && mc.currentScreen == null && mc.world != null) mc.setScreen(new ClickGui());
+            rsDown = rs;
+            if (!titled) { titled = true; GLFW.glfwSetWindowTitle(mc.getWindow().getHandle(), "LotexCore 1.21.4"); }
             Modules.tick(mc);
             KillEffect.tick(mc);
+            dev.lotexcore.hud.Crosshair.tickCombo(mc);
         });
 
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
-            if (world.isClient) KillEffect.onAttack(entity);
+            if (world.isClient) { KillEffect.onAttack(entity); dev.lotexcore.hud.Crosshair.onAttack(); }
             return ActionResult.PASS;
         });
 

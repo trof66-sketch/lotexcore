@@ -2,6 +2,6 @@
   "required": true,
   "package": "dev.lotexcore.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["HeldItemRendererMixin", "WorldRendererMixin", "GameRendererMixin"],
+  "client": ["HeldItemRendererMixin", "WorldRendererMixin", "GameRendererMixin", "InGameHudMixin", "MinecraftClientMixin", "InGameOverlayRendererMixin"],
   "injectors": { "defaultRequire": 1 }
 }

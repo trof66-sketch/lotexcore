@@ -24,6 +24,10 @@ public final class Modules {
             "Lotex", "Soul", "Blood"));
     public static final Module HITBOX = add(new Module("Combat Hitbox", "Хитбоксы целей: красный — в зоне удара", Category.VISUALS,
             "Players", "All"));
+    public static final Module CROSSHAIR = add(new Module("Crosshair", "Красивые прицелы с кольцом перезарядки", Category.VISUALS,
+            "Dot", "Cross", "Circle", "Cooldown Ring", "Diamond", "Chevron"));
+    public static final Module HITMARKER = add(new Module("Hit Marker", "Вспышка у прицела при попадании", Category.VISUALS));
+    public static final Module LOWFIRE = add(new Module("Low Fire", "Огонь не закрывает обзор", Category.VISUALS));
     public static final Module TIME = add(new Module("Time Changer", "Своё время суток (только у вас)", Category.VISUALS,
             "Day", "Noon", "Sunset", "Night", "Midnight") {
         @Override public void onTick(MinecraftClient mc) {
@@ -52,6 +56,7 @@ public final class Modules {
     public static final Module ARMOR = add(new Module("Armor HUD", "Броня и прочность", Category.HUD));
     public static final Module INFO = add(new Module("Coordinates", "Координаты и направление", Category.HUD));
     public static final Module KEYSTROKES = add(new Module("Keystrokes", "WASD, пробел и CPS", Category.HUD));
+    public static final Module COMBO = add(new Module("Combo Counter", "Счётчик ударов подряд", Category.HUD));
     public static final Module TARGET = add(new Module("Target HUD", "Здоровье цели, которую бьёте", Category.HUD));
 
     // ───────── Utilities ─────────
@@ -85,6 +90,7 @@ public final class Modules {
             saved = false;
         }
     });
+    public static final Module MENU = add(new Module("Custom Menu", "Заставка, 3D-меню и свои обои", Category.UTILITIES));
     public static final Module SPRINT = add(new Module("Auto Sprint", "Автоматический бег вперёд", Category.UTILITIES) {
         @Override public void onTick(MinecraftClient mc) {
             var pl = mc.player;
@@ -95,7 +101,7 @@ public final class Modules {
 
     static {
         // дефолтное состояние при первом запуске
-        for (Module m : List.of(SWING, KILL_FX, HITBOX, WATERMARK, POTIONS, ARMOR, KEYSTROKES, TARGET, INFO)) m.enabled = true;
+        for (Module m : List.of(MENU, SWING, CROSSHAIR, HITMARKER, COMBO, KILL_FX, HITBOX, WATERMARK, POTIONS, ARMOR, KEYSTROKES, TARGET, INFO)) m.enabled = true;
     }
 
     private static <T extends Module> T add(T m) { ALL.add(m); return m; }
